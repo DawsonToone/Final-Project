@@ -2,27 +2,53 @@ extends layout
 
 block content
   h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  p Feel free to leave a comment down below!
+  hr
+  form(method="POST" action="/create")
+    div
+      label(for="author") Name:
+      input(
+        type="text"
+        name="author"
+        id="author"
+        maxlength="60"
+        required
+        value=formValues && formValues.author ? formValues.author : ''
+      )
+    div
+      label(for="comment") Comment:
+      textarea(
+        name="comment"
+        id="comment"
+        rows="4"
+        maxlength="500"
+        required
+      )= formValues && formValues.comment ? formValues.comment : ''
+    button(type="submit") Submit Comment
+  hr
+
+  h2 Recent Comments (#{totalComments})
+
+  if comments && comments.length > 0
+    ul
+      each item in comments
+        li
+          strong= item.author
+          span= ' — ' + item.formattedDate
+          p= item.comment
+  else
+    p No comments yet. Be the first to leave one!
+
+  if totalPages > 1
+    div
+      if currentPage > 1
+        a(href=`/comments?page=${currentPage - 1}`) Previous
+      span= ` Page ${currentPage} of ${totalPages} `
+      if currentPage < totalPages
+        a(href=`/comments?page=${currentPage + 1}`) Next
 
   hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
 
-  hr
   nav
     a(href="homepage.html") Homepage
     a(href="about.html") About
