@@ -4,7 +4,7 @@ block content
   h1= title
   p Feel free to leave a comment down below!
   hr
-  form(method="POST" action="/create")
+  form(method="POST" action="/")
     div
       label(for="author") Name:
       input(
@@ -42,10 +42,10 @@ block content
   if totalPages > 1
     div
       if currentPage > 1
-        a(href=`/comments?page=${currentPage - 1}`) Previous
+        a(href=`/?page=${currentPage - 1}`) Previous
       span= ` Page ${currentPage} of ${totalPages} `
       if currentPage < totalPages
-        a(href=`/comments?page=${currentPage + 1}`) Next
+        a(href=`/?page=${currentPage + 1}`) Next
 
   hr
 
