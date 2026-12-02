@@ -1,8 +1,65 @@
+
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background-color: #10291D;
+  font-family: "Montserrat Regular";
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  border-left: 40px solid #d4a349;
+  border-right: 40px solid #d4a349;
+  background:
+    linear-gradient(to bottom, #F7F7F7 0 70px, transparent 70px),
+    #142818;
+}
+
+.titlefont {
+  font-family: "Italianno Regular";
 }
 
 a {
-  color: #00B7FF;
+  color: #F7C64A;
+}
+
+.bottomlinks {
+  padding-top: 20px;
+  padding-bottom: 25px
+}
+
+.white {
+  color: #F7F7F7;
+}
+
+.yellow {
+  color: #F7C64A;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  padding-top: 15px;
+}
+
+.logo {
+  width: 600px;
+  height: 550px;
+  padding-top: 30px;
+}
+
+.header-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.icon-group {
+  display: flex;
+  gap: 12px;
+}
+
+.lazynavfix {
+  padding-top: 170px;
 }
