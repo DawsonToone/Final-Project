@@ -4,6 +4,7 @@ block content
   h1= title
   p Feel free to leave a comment down below!
   hr
+  p
   form(method="POST" action="/")
     div
       label(for="author") Name:
@@ -15,6 +16,7 @@ block content
         required
         value=formValues && formValues.author ? formValues.author : ''
       )
+    p
     div
       label(for="comment") Comment:
       textarea(
@@ -24,8 +26,11 @@ block content
         maxlength="500"
         required
       )= formValues && formValues.comment ? formValues.comment : ''
+    p
     button(type="submit") Submit Comment
+  p 
   hr
+  p
 
   h2 Recent Comments (#{totalComments})
 
@@ -47,8 +52,9 @@ block content
       if currentPage < totalPages
         a(href=`/?page=${currentPage + 1}`) Next
 
+  p
   hr
-
+  p
   nav
     a(href="homepage.html") Homepage
     a(href="about.html") About
