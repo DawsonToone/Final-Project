@@ -2,9 +2,9 @@ var express = require('express');
 var router = express.Router();
 
 //variables that can be changed without disturbing the system
-const COMMENTS_PER_PAGE = 10;
-const MAX_AUTHOR_LENGTH = 60;
-const MAX_COMMENT_LENGTH = 500;
+const commentsPerPage = 10;
+const authorNameLimit = 60;
+const commentLimit = 500;
 
 // Escapes special HTML characters to help prevent Cross-Site Scripting (XSS) (used an AI to assist me with this one)
 function escapeHtml(str = '') {
@@ -22,16 +22,16 @@ function formatTime(dateValue) {
   const date = new Date(dateValue);
   if (Number.isNaN(date.getTime())) return 'Just now';
 
-  const diffSeconds = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (diffSeconds < 60) return 'Just now';
+  const secDiff = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (secDiff < 60) return 'Just now';
 
   //if time difference is less than an hour, prints the minutes
-  const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) return `${diffMinutes} minute${diffMinutes === 1 ? '' : 's'} ago`;
+  const minDiff = Math.floor(secDiff / 60);
+  if (minDiff < 60) return `${minDiff} minute${minDiff === 1 ? '' : 's'} ago`;
 
   //if time difference is less than a day, prints the hours
-  const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+  const hourDiff = Math.floor(minDiff / 60);
+  if (hourDiff < 24) return `${hourDiff} hour${hourDiff === 1 ? '' : 's'} ago`;
 
   //returns the date values
   return date.toLocaleDateString('en-US', {
@@ -65,14 +65,14 @@ function renderPage(req, res, { errorMessage = null, formValues = {} } = {}) {
     }
 
     const totalComments = countRows[0]?.total || 0;
-    const totalPages = Math.max(1, Math.ceil(totalComments / COMMENTS_PER_PAGE));
+    const totalPages = Math.max(1, Math.ceil(totalComments / commentsPerPage));
     const currentPage = Math.min(requestedPage, totalPages);
-    const offset = (currentPage - 1) * COMMENTS_PER_PAGE;
+    const offset = (currentPage - 1) * commentsPerPage;
 
     //gets the newest comments/current page
     req.db.query(
       'SELECT id, author, comment, created_at FROM comments ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?;',
-      [COMMENTS_PER_PAGE, offset],
+      [commentsPerPage, offset],
       (err, rows) => {
         if (err) {
           console.error('Fetch comments error:', err);
@@ -130,16 +130,16 @@ router.post('/', function (req, res) {
   }
 
   //rejects if submissions are greater than the character limit
-  if (rawAuthor.length > MAX_AUTHOR_LENGTH) {
+  if (rawAuthor.length > authorNameLimit) {
     return renderPage(req, res, {
-      errorMessage: `Name must be ${MAX_AUTHOR_LENGTH} characters or fewer.`,
+      errorMessage: `Name must be ${authorNameLimit} characters or fewer.`,
       formValues: { author: rawAuthor, comment: rawComment }
     });
   }
 
-  if (rawComment.length > MAX_COMMENT_LENGTH) {
+  if (rawComment.length > commentLimit) {
     return renderPage(req, res, {
-      errorMessage: `Comment must be ${MAX_COMMENT_LENGTH} characters or fewer.`,
+      errorMessage: `Comment must be ${commentLimit} characters or fewer.`,
       formValues: { author: rawAuthor, comment: rawComment }
     });
   }
