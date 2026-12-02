@@ -3,21 +3,26 @@ extends layout
 block content
   h1= title
   p Feel free to leave a comment down below!
+
   hr
   p
+
+  //adds the name and comment sections, as well as the submit button
   form(method="POST" action="/")
     div
+      //name input section
       label(for="author") Name:
       input(
         type="text"
         name="author"
         id="author"
-        maxlength="60"
+        maxlength="60" 
         required
         value=formValues && formValues.author ? formValues.author : ''
       )
     p
     div
+      //comment input section
       label(for="comment") Comment:
       textarea(
         name="comment"
@@ -27,29 +32,36 @@ block content
         required
       )= formValues && formValues.comment ? formValues.comment : ''
     p
+    //submit button
     button(type="submit") Submit Comment
+
   p 
   hr
   p
 
+  //below is the logic behind listing the comments stored
   h2 Recent Comments (#{totalComments})
 
-  if comments && comments.length > 0
+  //if there are comments, lists the name, date, and text of the comment
+  if comments && comments.length > 0 
     ul
       each item in comments
         li
           strong= item.author
           span= ' — ' + item.formattedDate
           p= item.comment
-  else
+  else 
     p No comments yet. Be the first to leave one!
 
-  if totalPages > 1
+  //if there are more than 10 comments (or the set amount), adds another page
+  if totalPages > 1 
     div
-      if currentPage > 1
+      //if the current page isnt the first, add a way to go to the previous page
+      if currentPage > 1 
         a(href=`/?page=${currentPage - 1}`) Previous
       span= ` Page ${currentPage} of ${totalPages} `
-      if currentPage < totalPages
+      //if there are more pages left, add a way to go to the next page
+      if currentPage < totalPages 
         a(href=`/?page=${currentPage + 1}`) Next
 
   p

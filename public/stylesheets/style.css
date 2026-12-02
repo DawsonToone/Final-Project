@@ -1,3 +1,4 @@
+/*body is primarily for the banners at the sides and top of the screen */
 body {
   background-color: #10291D;
   font-family: "Montserrat Regular";
@@ -48,18 +49,21 @@ nav {
   flex-wrap: wrap;
 }
 
+/*social media/food icons*/
 .icon {
   width: 40px;
   height: 40px;
   padding-top: 15px;
 }
 
+/*downtown donuts logo specifically*/
 .logo {
   width: 600px;
   height: 550px;
   padding-top: 30px;
 }
 
+/*header-row and icon-group are to make the icons on the same line as the text on the homepage*/
 .header-row {
   display: flex;
   gap: 12px;
@@ -72,10 +76,12 @@ nav {
   gap: 12px;
 }
 
+/*for the links at the bottom of the homepage. makes them lower*/
 .lazynavfix {
   padding-top: 170px;
 }
 
+/*last four sectiosn are for the comments page, particularly the comment boxes*/
 button[type="submit"] {
   border-color: #F7C64A;
   border-width: 1px;
