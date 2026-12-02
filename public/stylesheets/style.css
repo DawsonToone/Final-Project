@@ -17,8 +17,26 @@ a, .yellow {
   color: #F7C64A;
 }
 
-.white, p, h2, strong, span, label {
+.white, p, h2, strong, span, label, h3, hr {
   color: #F7F7F7;
+}
+
+hr {
+  width: 100%;
+  max-width: 70ch;
+  margin: 24px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: none;
+  border-top: 1px solid #F7F7F7;
+}
+
+.about {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 0 20px;
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 nav {
